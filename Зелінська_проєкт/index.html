@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>System Lockdown</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/logic.js" defer></script>
+    <script src="js/game.js" defer></script>
+    <script src="js/memory.js" defer></script>
+    <script src="js/puzzle.js" defer></script>
+    <script src="js/reaction.js" defer></script>
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p>NextLab / Mission 06</p>
+        <h1>SYSTEM LOCKDOWN</h1>
+        <p>Пройди Memory, Logic та Reaction за 90 секунд. Третя помилка завершує гру.</p>
+      </header>
+      <section aria-label="Керування грою">
+        <label for="duration">Режим</label>
+        <select id="duration">
+          <option value="90">Гра — 90 секунд</option>
+          <option value="10">Тест — 10 секунд</option>
+        </select>
+        <p>Час: <output id="clock">90</output> с · Помилки: <output id="mistakes">0</output>/3</p>
+        <p id="status" role="status">Очікування</p>
+        <div class="controls">
+          <button id="start">START</button>
+          <button id="reset">RESET</button>
+          <button id="next">NEXT LEVEL</button>
+        </div>
+      </section>
+      <section id="memory" hidden>
+        <h2>01 / Memory</h2>
+        <p id="memory-note" role="status">Запам’ятай п’ять сигналів.</p>
+        <div id="signals" class="controls">
+          <button data-signal="0">0 · Синій</button>
+          <button data-signal="1">1 · Фіолетовий</button>
+          <button data-signal="2">2 · Помаранчевий</button>
+          <button data-signal="3">3 · Зелений</button>
+        </div>
+      </section>
+      <section id="logic" hidden>
+        <h2>02 / Logic</h2>
+        <p id="question"></p>
+        <div id="answers" class="controls"></div>
+      </section>
+      <section id="reaction-panel" hidden>
+        <h2>03 / Reaction</h2>
+        <p>Натисни лише після появи напису «НАТИСКАЙ».</p>
+        <button id="reaction">ЧЕКАЙ</button>
+        <p id="reaction-result" role="status"></p>
+      </section>
+      <footer><a href="tests/index.html">Тести алгоритму H01–H08</a></footer>
+    </main>
+  </body>
+</html>
