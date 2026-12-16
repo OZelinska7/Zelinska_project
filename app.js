@@ -13,7 +13,6 @@ function addElement(parent, tag, text = '', className = '') {
   return element;
 }
 
-// ---------- Збереження в браузері ----------
 
 function load(key) {
   try {
@@ -23,7 +22,7 @@ function load(key) {
   }
 }
 
-// Повертає true, якщо вдалося зберегти
+
 function save(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
@@ -33,7 +32,7 @@ function save(key, value) {
   }
 }
 
-// ---------- Стан сайту ----------
+
 
 let currentEra = 0;
 let currentHouse = 2;
@@ -42,7 +41,7 @@ const favorites = new Set(load('uzviz-fav'));
 let onlyFavorites = false;
 let myMemories = load('uzviz-mine');
 
-// ---------- Картки історій ----------
+
 
 function createStoryCard(story, parent) {
   const index = stories.indexOf(story);
@@ -80,9 +79,8 @@ function createStoryCard(story, parent) {
   updateButton();
 }
 
-// ---------- Вкладка «Узвіз» ----------
 
-// Опис вибраного будинку та його історії
+
 function showHouseInfo() {
   const house = houses[currentHouse];
   const sheet = byId('sheet');
@@ -133,7 +131,7 @@ function createEraButtons() {
   });
 }
 
-// Натискання на будинок мишкою або клавіатурою
+
 byId('street').onclick = function (event) {
   const house = event.target.closest('.house');
   if (house) {
@@ -159,7 +157,7 @@ byId('next').onclick = function () {
   selectHouse((currentHouse + 1) % houses.length);
 };
 
-// ---------- Читання вголос ----------
+
 
 function stopReading() {
   if (window.speechSynthesis) {
@@ -191,7 +189,7 @@ byId('speak').onclick = function () {
   speechSynthesis.speak(speech);
 };
 
-// ---------- Вкладка «Люди та спогади» ----------
+
 
 function showPeople() {
   const query = byId('search').value.trim().toLowerCase();
@@ -218,7 +216,7 @@ function showPeople() {
   }
 }
 
-// Заповнюємо випадні списки будинками
+
 function fillHouseLists() {
   byId('bfilter').add(new Option('Усі будинки', ''));
   houses.forEach(function (house, index) {
@@ -236,7 +234,7 @@ byId('favs').onclick = function () {
   showPeople();
 };
 
-// ---------- Вкладка «Хроніка» ----------
+
 
 function showTimeline() {
   for (const event of timeline) {
@@ -252,9 +250,9 @@ function showTimeline() {
   }
 }
 
-// ---------- Вкладка «Порівняння» ----------
 
-// Обрізаємо верхню картинку відповідно до повзунка
+
+
 function moveSlider() {
   const hidden = 100 - byId('slider').value;
   byId('svgL').style.clipPath = `inset(0 ${hidden}% 0 0)`;
@@ -285,7 +283,7 @@ function setupComparison() {
   byId('slider').oninput = moveSlider;
 }
 
-// ---------- Вкладка «Вікторина» ----------
+
 
 let questionNumber = 0;
 let score = 0;
@@ -296,7 +294,7 @@ function showQuestion() {
   byId('qres').textContent = '';
   byId('qnext').hidden = true;
 
-  // запитання закінчилися
+  
   if (questionNumber === quiz.length) {
     byId('qnum').textContent = '';
     byId('qtext').textContent = `Ваш результат: ${score} з ${quiz.length}`;
@@ -343,7 +341,7 @@ byId('qnext').onclick = function () {
   showQuestion();
 };
 
-// ---------- Вкладка «Мій спогад» ----------
+
 
 function showMyMemories() {
   const list = byId('mine');
@@ -363,9 +361,9 @@ function showMyMemories() {
 }
 
 byId('form').onsubmit = function (event) {
-  event.preventDefault(); // щоб сторінка не перезавантажилась
+  event.preventDefault(); 
 
-  // w - хто, y - рік, h - будинок, t - текст
+  
   myMemories.unshift({
     w: byId('who').value.trim(),
     y: byId('yr').value,
@@ -383,7 +381,7 @@ byId('form').onsubmit = function (event) {
   playChime();
 };
 
-// ---------- Звук (Web Audio API) ----------
+
 
 let audio;
 let backgroundTone;
@@ -405,7 +403,6 @@ function playChime() {
     oscillator.type = era.sound;
     oscillator.frequency.value = era.note * multiplier;
 
-    // плавно збільшуємо і зменшуємо гучність
     gain.gain.setValueAtTime(0.001, start);
     gain.gain.exponentialRampToValueAtTime(0.06, start + 0.02);
     gain.gain.exponentialRampToValueAtTime(0.001, start + 1);
@@ -442,7 +439,7 @@ byId('sound').onclick = function () {
   changeBackgroundSound();
 };
 
-// ---------- Листя та сніг ----------
+
 
 function createFallingLeaves() {
   for (let i = 0; i < 22; i++) {
@@ -453,11 +450,11 @@ function createFallingLeaves() {
   }
 }
 
-// ---------- Перемикання вкладок ----------
+
 
 const pages = ['uzviz', 'people', 'timeline', 'compare', 'quiz', 'memory'];
 
-// Показуємо вкладку, назва якої стоїть в адресі після #
+
 function openPage() {
   const name = location.hash.slice(1);
   const page = pages.includes(name) ? name : 'uzviz';
@@ -485,7 +482,7 @@ function openPage() {
 
 addEventListener('hashchange', openPage);
 
-// ---------- Запуск сайту ----------
+
 
 createEraButtons();
 fillHouseLists();
