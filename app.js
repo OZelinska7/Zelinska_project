@@ -2,7 +2,7 @@ function byId(id) {
   return document.getElementById(id);
 }
 
-// Створює елемент із текстом і додає його всередину іншого
+
 function addElement(parent, tag, text = '', className = '') {
   const element = document.createElement(tag);
   element.textContent = text;
@@ -263,7 +263,7 @@ function showComparison() {
   for (const [svgId, selectId] of pairs) {
     const era = Number(byId(selectId).value);
     byId(svgId).dataset.era = era;
-    drawStreet(byId(svgId), era, -1); // -1: жоден будинок не вибраний
+    drawStreet(byId(svgId), era, -1); 
   }
   moveSlider();
 }
@@ -426,7 +426,7 @@ byId('sound').onclick = function () {
   byId('sound').setAttribute('aria-pressed', soundOn);
   byId('sound').textContent = soundOn ? 'Вимкнути звук' : 'Увімкнути звук';
 
-  // звук можна створити лише після натискання користувача
+  
   if (!audio) {
     audio = new (window.AudioContext || window.webkitAudioContext)();
     backgroundTone = audio.createOscillator();

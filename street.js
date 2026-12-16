@@ -10,12 +10,12 @@ function circle(x, y, radius, color, extra = '') {
   return `<circle cx="${x}" cy="${y}" r="${radius}" fill="${color}" ${extra}/>`;
 }
 
-// Вулиця йде під нахилом, тому висота землі залежить від x
+
 function ground(x) {
   return 390 + x * 0.07;
 }
 
-// ---------- Вікна та двері ----------
+
 
 function drawWindow(x, y, isArched) {
   const frame = 'stroke="var(--card)" stroke-width="2.5"';
@@ -32,7 +32,7 @@ function drawWindow(x, y, isArched) {
   return glass + middleLine + sill;
 }
 
-// Кілька рядів однакових вікон
+
 function drawWindows(x, y, columns, rows, stepX, stepY, isArched) {
   let svg = '';
   for (let row = 0; row < rows; row++) {
@@ -49,7 +49,7 @@ function drawDoor(x, width, bottom) {
     circle(middle + 8, bottom - 26, 2.5, 'var(--gold)');
 }
 
-// ---------- Будинки ----------
+
 
 function drawHouse2(x, w, bottom) {
   const top = bottom - 230;
@@ -70,7 +70,7 @@ function drawHouse13(x, w, bottom) {
   svg += rect(x + 30, top - 70, 14, 30, 'var(--c)');
   svg += drawWindows(x + 20, top + 18, 4, 2, 34, 56, false);
 
-  // балкон
+  
   svg += rect(x + 14, top + 58, w - 28, 5, 'var(--roof)');
   for (let i = 0; i < 12; i++) {
     svg += rect(x + 18 + i * 11, top + 44, 2, 16, 'var(--roof)');
@@ -85,7 +85,7 @@ function drawCastle(x, w, bottom) {
   svg += circle(x + w / 2, top - 32, 15, 'var(--glass)', 'stroke="var(--card)" stroke-width="3"');
   svg += drawWindows(x + 52, top + 22, 4, 3, 30, 50, true);
 
-  // дві вежі з гострими дахами
+  
   for (const towerX of [x, x + w - 40]) {
     svg += rect(towerX, top - 40, 40, 260, 'var(--c)');
     svg += path(`M${towerX - 6} ${top - 40}L${towerX + 20} ${top - 135}L${towerX + 46} ${top - 40}Z`, 'var(--roof)');
@@ -116,10 +116,10 @@ function drawHouse34(x, w, bottom) {
   return svg;
 }
 
-// Порядок такий самий, як у списку houses
+
 const houseDrawings = [drawHouse2, drawHouse13, drawCastle, drawHouse21, drawHouse34];
 
-// Будинок разом із підписом. На нього можна натиснути.
+
 function drawClickableHouse(index, selectedIndex) {
   const house = houses[index];
   const bottom = ground(house.x + house.width);
@@ -139,7 +139,7 @@ function drawClickableHouse(index, selectedIndex) {
     </g>`;
 }
 
-// ---------- Оточення ----------
+
 
 function drawSky(svgId, era) {
   let svg = `
@@ -152,20 +152,18 @@ function drawSky(svgId, era) {
   svg += rect(0, 0, 1100, 520, `url(#sky-${svgId})`);
 
   if (era === 3) {
-    // сьогодні на вулиці ніч: місяць і зірки
     svg += circle(150, 70, 28, 'var(--ink)') + circle(163, 61, 26, 'var(--sky1)');
     for (let i = 0; i < 40; i++) {
       const delay = `class="star" style="animation-delay: ${(i % 7) * 0.4}s"`;
       svg += circle((i * 173) % 1100, (i * 67) % 170, 1 + (i % 3) * 0.6, '#fff', delay);
     }
   } else {
-    // сонце; у 1983 році вечір, тому воно нижче
     const sunY = era === 2 ? 130 : 80;
     svg += circle(150, sunY, 34, 'var(--gold)');
     svg += circle(150, sunY, 52, 'var(--gold)', 'opacity=".2"');
   }
 
-  // хмари
+
   for (const [x, y] of [[260, 70], [620, 45]]) {
     svg += `<g class="cloud" opacity=".45">
       ${circle(x, y, 22, 'var(--card)')}
@@ -184,19 +182,18 @@ function drawHill() {
   return svg;
 }
 
-// Андріївська церква
 function drawChurch() {
   const gold = 'stroke="var(--gold)" stroke-width="3"';
   let svg = rect(20, 110, 110, 120, 'var(--card)');
 
-  // бічні башточки
+  
   for (const [x, y] of [[0, 95], [118, 95]]) {
     svg += rect(x, y, 32, 130, 'var(--card)');
     svg += path(`M${x} ${y}q16-46 32 0z`, 'var(--leaf)');
     svg += circle(x + 16, y - 26, 5, 'var(--gold)');
   }
 
-  // головний купол і хрест
+ 
   svg += rect(45, 70, 60, 50, 'var(--card)');
   svg += path('M38 72C28 20 68 22 75-6 82 22 122 20 112 72z', 'var(--leaf)');
   svg += path('M75-4V72M55 22q-6 25-4 50M95 22q6 25 4 50', 'none', gold);
@@ -210,7 +207,7 @@ function drawChurch() {
 
 function drawRoad() {
   let svg = path(`M0 ${ground(0)}L1100 ${ground(1100)}V520H0Z`, 'var(--road)');
-  // бруківка
+  
   for (let i = 0; i < 150; i++) {
     const x = (i * 97) % 1100;
     const y = ground(x) + 10 + ((i * 29) % 55);
@@ -228,7 +225,7 @@ function drawLamp(x) {
   </g>`;
 }
 
-// У кожну епоху свій транспорт
+
 function drawTransport(era) {
   function wheel(x) {
     return circle(x, 431, 10, 'var(--roof)', 'stroke="var(--gold)" stroke-width="3"');
@@ -236,7 +233,7 @@ function drawTransport(era) {
   let svg = '';
 
   if (era === 0) {
-    // трамвай
+    
     svg += rect(0, 386, 95, 40, 'var(--accent)', 'rx="8"');
     for (let i = 0; i < 4; i++) {
       svg += rect(8 + i * 21, 392, 15, 16, 'var(--card)');
@@ -244,12 +241,12 @@ function drawTransport(era) {
     svg += path('M48 386l-14-26h34', 'none', 'stroke="var(--roof)" stroke-width="3"');
     svg += wheel(20) + wheel(75);
   } else if (era === 1 || era === 2) {
-    // автомобіль
+    
     const color = era === 1 ? 'var(--b)' : 'var(--d)';
     svg += path('M0 426v-18l24-6 18-20h44l16 22 20 6v16z', color, 'stroke="var(--roof)" stroke-width="2"');
     svg += wheel(28) + wheel(96);
   } else {
-    // велосипед
+    
     svg += `<g fill="none" stroke="var(--gold)" stroke-width="4">
       <circle cx="20" cy="424" r="16"/>
       <circle cx="78" cy="424" r="16"/>
@@ -259,7 +256,7 @@ function drawTransport(era) {
   return `<g class="ride">${svg}</g>`;
 }
 
-// ---------- Уся картина ----------
+
 
 function drawStreet(svgElement, era, selectedIndex) {
   let svg = drawSky(svgElement.id, era);
