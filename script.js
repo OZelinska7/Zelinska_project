@@ -81,7 +81,7 @@ function validateCashInput() {
   } while (userInput === "" || isNaN(cashReceived) || cashReceived < finalToPay);
 
   
-  document.getElementById('cashInput').value = cashReceived; // Вписуємо в інпут на екрані
+  document.getElementById('cashInput').value = cashReceived; 
   document.getElementById('receiptCash').innerText = cashReceived + " грн";
   document.getElementById('validationMsg').innerText = "Готівку прийнято успішно!";
    document.getElementById('btnCalculateChange').disabled = false;
